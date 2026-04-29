@@ -20,3 +20,37 @@ USE sample_sales;
 
 -- Question 6: What is your recommendation for where to focus sales attention in the next quarter?
 -- Analysis area: Sales focus recommendation (include explanatory comment)
+
+-- Ranking of in-store sales performance by each Florida store:
+SELECT 
+  sl.StoreLocation,
+  sl.State,
+  COUNT(*) AS num_transactions,
+  SUM(ss.Sale_Amount) AS total_store_sales,
+  AVG(ss.Sale_Amount) AS avg_store_sale
+FROM Store_Sales ss
+JOIN Store_Locations sl ON ss.Store_ID = sl.StoreId
+WHERE sl.State = 'Florida'
+GROUP BY sl.StoreLocation, sl.State
+ORDER BY total_store_sales DESC;
+
+-- Ranking of online sales performance by state for Florida online territory:
+SELECT 
+  os.ShiptoState,
+  COUNT(*) AS num_transactions,
+  SUM(os.SalesTotal) AS total_online_sales,
+  AVG(os.SalesTotal) AS avg_online_sale
+FROM Online_Sales os
+WHERE os.ShiptoState = 'Florida'
+GROUP BY os.ShiptoState
+ORDER BY total_online_sales DESC;
+
+-- Recommendation for next quarter:
+-- Focus sales attention on the top-performing Florida stores and online customers
+-- because they are the best sources of current revenue. If certain stores
+-- have much higher total sales, support those stores with promotions, inventory,
+-- and local marketing. If online sales to Florida are strong, improve online
+-- fulfillment and digital outreach so the territory keeps growing.
+-- This recommendation is based on the idea that the strongest channels and
+-- locations are usually the best place to invest next.
+
