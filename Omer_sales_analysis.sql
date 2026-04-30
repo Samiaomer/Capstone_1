@@ -9,6 +9,23 @@ USE sample_sales;
 -- Question 2: What is the month by month revenue breakdown for the sales territory?
 -- Analysis area: Monthly revenue trends for Florida
 
+-- Excel-ready monthly revenue query for Florida territory:
+SELECT 
+  CONCAT(YEAR(date_val), '-', LPAD(MONTH(date_val), 2, '0')) AS year_month,
+  SUM(revenue) AS monthly_revenue
+FROM (
+  SELECT ss.Transaction_Date AS date_val, ss.Sale_Amount AS revenue
+  FROM Store_Sales ss
+  JOIN Store_Locations sl ON ss.Store_ID = sl.StoreId
+  WHERE sl.State = 'Florida'
+  UNION ALL
+  SELECT os.Date AS date_val, os.SalesTotal AS revenue
+  FROM Online_Sales os
+  WHERE os.ShiptoState = 'Florida'
+) AS florida_sales
+GROUP BY year_month
+ORDER BY year_month;
+
 -- Question 3: Provide a comparison of total revenue for the specific sales territory and the region it belongs to.
 -- Analysis area: Territory vs region revenue comparison
 
