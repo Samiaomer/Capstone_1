@@ -20,5 +20,9 @@ This capstone project analyzes sales data for the Florida territory using SQL qu
 - SQL query tool (e.g., MySQL Workbench)
 - Excel for data visualization
 
+## Capstone Record Video
+- Link to capstone video recording 
+https://yearuptemp-my.sharepoint.com/personal/somer_my_yearupunited_org/_layouts/15/stream.aspx?id=%2Fpersonal%2Fsomer_my_yearupunited_org%2FDocuments%2FOmer+Capstone+Video+Recording.mp4&referrer=StreamWebApp.Web&referrerScenario=AddressBarCopied.view.51ebe763-8cd7-474a-a439-5419e59787c8
+
 ## Author
 Samia Omer 
